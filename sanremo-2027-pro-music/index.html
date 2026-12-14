@@ -127,14 +127,14 @@ body.su-netlify #passi{bottom:calc(env(safe-area-inset-bottom,0px) + 136px)}
 
 <div class="testata">
   <h1>Sanremo 2027 - Pro Music</h1>
-  <div class="sotto">Lo Spettacolo Allestimenti &middot; 10 dicembre 2026</div>
+  <div class="sotto">Lo Spettacolo Allestimenti &middot; 14 dicembre 2026</div>
 </div>
 
 <div class="firma" id="firma">Lo Spettacolo<br>Allestimenti</div>
 
 <div class="dati">
-  <div><div class="n">57,0 &times; 13,1 m</div><div class="k">Ingombro</div></div>
-  <div><div class="n">4,8 m</div><div class="k">Altezza massima</div></div>
+  <div><div class="n">57,2 &times; 17,8 m</div><div class="k">Ingombro</div></div>
+  <div><div class="n">5,0 m</div><div class="k">Altezza massima</div></div>
   <div><div class="n">27</div><div class="k">Pedane</div></div>
 </div>
 
@@ -322,6 +322,13 @@ window.CATALOGO = {
   cont500:   {nome:'Contrappeso 500 Kg 50x50x79',  gruppo:'Basi e motori', w:0.5, d:0.5, h:0.79, tipo:'zavorra'},
   cont600:   {nome:'Contrappeso 600 Kg 50x50x100', gruppo:'Basi e motori', w:0.5, d:0.5, h:1.0,  tipo:'zavorra'},
   paranco:   {nome:'Paranco Elettrico 1000KG',  gruppo:'Basi e motori', w:0.3, d:0.3, tipo:'paranco'},
+  // argano manuale a catena: si disegna come il paranco (corpo, catena che scende di p.giu)
+  argano:    {nome:'Argano Manuale 500kg Lunghezza Catena 10 mt', gruppo:'Basi e motori', w:0.3, d:0.3, tipo:'paranco'},
+  arganoTorre: {nome:'Argano manuale torre copertura', gruppo:'Basi e motori', w:0.3, d:0.3, tipo:'paranco'},
+  // softsteel: fascia nera che dal punto di aggancio (alla quota q) scende di p.giu
+  // metri e fa il giro sotto i correnti alti del traliccio 29x29 appeso
+  softsteel15: {nome:'Softsteel Mt. 1,5', gruppo:'Basi e motori', w:0.3, d:0.06, h:0.6, tipo:'softsteel'},
+  softsteel2:  {nome:'Softsteel Mt. 2',   gruppo:'Basi e motori', w:0.3, d:0.06, h:0.6, tipo:'softsteel'},
 
   // ---------------- TAMBURATI ----------------
   tamb25x1:  {nome:'Tamburato 2,5x1',  gruppo:'Tamburati', w:1, d:0.06, h:2.5, tipo:'tamburato', area:2.5},
@@ -370,15 +377,25 @@ window.CATALOGO.banner2  = {nome:'Banner stampato 2 x 1 m su piedi', gruppo:'Gra
 window.CATALOGO.targa    = {nome:'Targa con il nome del posto', gruppo:'Grafica e scena',
                             w:2.4, d:0.5, h:0.6, tipo:'targa', soloDisegno:true};
 // il posto dove si monta, aperto davanti per vedere dentro (misure in p.w, p.d, p.h)
-window.CATALOGO.container= {nome:'Posto: container 12 m (aperto davanti)', gruppo:'Grafica e scena',
-                            w:12.2, d:2.45, h:2.6, tipo:'luogo', forma:'container', soloDisegno:true};
-window.CATALOGO.serraV   = {nome:'Posto: serra di vetro', gruppo:'Grafica e scena',
+window.CATALOGO.container= {nome:'Posto: box prefabbricato (aperto davanti)', gruppo:'Grafica e scena',
+                            w:8, d:5, h:2.7, tipo:'luogo', forma:'container', soloDisegno:true};
+window.CATALOGO.serraV   = {nome:'Posto: serra in ferro e vetro', gruppo:'Grafica e scena',
                             w:12, d:10, h:3, tipo:'luogo', forma:'serra', soloDisegno:true};
+// stanza: p.pav 'grigio' (cemento), 'scacchi' (marmo bianco e nero) o legno;
+// p.pareti 'fono' per le pareti scure fonoassorbenti di uno studio
 window.CATALOGO.stanza   = {nome:'Posto: stanza (due pareti)', gruppo:'Grafica e scena',
                             w:6, d:5, h:3, tipo:'luogo', forma:'stanza', soloDisegno:true};
+// pianta in un'aiuola nel pavimento (il "buco con pianta" dove si monta attorno)
+window.CATALOGO.pianta   = {nome:'Pianta nell\'aiuola', gruppo:'Grafica e scena',
+                            w:1.2, d:1.2, h:1.1, tipo:'pianta', soloDisegno:true};
+// persone per dare la misura nelle foto (guardano verso il palco, cioe' verso z negativo)
+window.CATALOGO.persona  = {nome:'Persona (per dare la misura)', gruppo:'Grafica e scena',
+                            w:0.5, d:0.35, h:1.75, tipo:'persona', soloDisegno:true};
+window.CATALOGO.pubblico = {nome:'Pubblico 5 x 3 m (circa 20 persone)', gruppo:'Grafica e scena',
+                            w:5, d:3, h:1.75, tipo:'pubblico', soloDisegno:true};
 
 // Quote di posa disponibili, in centimetri
-window.QUOTE = [0, 20, 30, 40, 60, 80, 100, 120, 140, 200, 300, 400,
+window.QUOTE = [0, 20, 30, 40, 60, 80, 100, 120, 140, 160, 180, 200, 300, 400,
                 500, 600, 700, 800, 900];
 
 // Quale piedino serve a una certa quota (nomi di magazzino)
@@ -389,7 +406,8 @@ window.piedinoPer = function(q){
   if(q <= 60)  return 'Piedino regolabile pedana deck 750 h 40-60';
   if(q <= 100) return 'Piedino regolabile pedana deck 750 h 60-100';
   if(q <= 140) return 'Piedino regolabile pedana deck 750 h 80-140';
-  return 'ATTENZIONE: oltre 140 cm non c’è piedino';
+  if(q <= 180) return 'Piedino regolabile pedana deck 750 h 100-180';
+  return 'ATTENZIONE: oltre 180 cm non c’è piedino';
 };
 
 // Quale scala apribile serve a una certa quota (si usa sopra 1 m: fino a 1 m
@@ -1204,6 +1222,14 @@ window.Scena = (function(){
 window.Pezzi = (function(){
   var MAT;
   var MATL = {};          // materiali dei posti (container, serra, stanze), fatti una volta sola
+  // I colori dei materiali si scrivono come si vedono (sRGB) e vanno convertiti una
+  // volta sola, come fa scena.js coi suoi: se no il nero esce grigio e tutto slavato.
+  function linearizzaMATL(){
+    Object.keys(MATL).forEach(function(k){
+      var m = MATL[k];
+      if(m.color && !m.userData.lin){ m.color.convertSRGBToLinear(); m.userData.lin = 1; }
+    });
+  }
   var SP = 0.07;          // spessore della pedana
 
   function init(materiali){ MAT = materiali; }
@@ -2539,6 +2565,26 @@ window.Pezzi = (function(){
         }
       });
 
+    } else if(c.tipo === 'paranco' && (p.t === 'argano' || p.t === 'arganoTorre')){
+      // argano manuale a catena, appeso: gancio in cima (abbraccia la trave alla
+      // quota q), corpo compatto, catena di
+      // manovra ad anello sul fianco (corta: non scende fino al traliccio) e catena
+      // di carico che scende di p.giu metri fino al gancio di sotto
+      var ya = y;
+      var ga = add(new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.01, 8, 16, Math.PI*1.5), MAT.metallo));
+      ga.position.set(0, ya, 0);
+      add(box(0.02, 0.05, 0.02, MAT.metallo)).position.set(0, ya - 0.06, 0);
+      add(box(0.15, 0.17, 0.1, MAT.motore)).position.set(0, ya - 0.17, 0);            // corpo
+      var ruota = add(new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.03, 20), MAT.metallo));
+      ruota.rotation.z = Math.PI/2; ruota.position.set(0.09, ya - 0.17, 0);              // ruota della catena di manovra
+      var anello = add(new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.005, 4, 20), MAT.metallo));
+      anello.rotation.y = Math.PI/2; anello.scale.set(1, 1.6, 1);
+      anello.position.set(0.1, ya - 0.3, 0);                                             // catena di manovra
+      var gArg = p.giu || 0.2;
+      catena(0, 0, ya - 0.255 - gArg, ya - 0.255);
+      var gb = add(new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.009, 8, 16, Math.PI*1.5), MAT.giallo));
+      gb.position.set(0, ya - 0.255 - gArg - 0.02, 0);                                   // gancio di carico
+
     } else if(c.tipo === 'paranco'){
       // paranco elettrico a catena: gancio in alto, corpo motore, riduttore,
       // scatola comandi e sacco raccogli-catena sotto.
@@ -2580,8 +2626,31 @@ window.Pezzi = (function(){
       sc2.position.set(0.1, yp - 0.39, 0);                                             // sacco catena
 
     } else if(c.tipo === 'tamburato'){
-      add(box(c.w, c.h, c.d, MAT.tamb)).position.set(0, y + c.h/2, 0);
-      add(box(c.w, 0.03, c.d + 0.01, MAT.bordo)).position.set(0, y + 0.015, 0);
+      // pannello un filo piu' stretto: tra due tamburati accostati si vede la fuga
+      add(box(c.w - 0.004, c.h, c.d, MAT.tamb)).position.set(0, y + c.h/2, 0);
+      add(box(c.w - 0.004, 0.03, c.d + 0.01, MAT.bordo)).position.set(0, y + 0.015, 0);
+      // giunte dietro: piastrine avvitate a cavallo tra due pannelli, una sotto e
+      // una sopra. Ogni pannello ne disegna meta' su ciascun bordo, cosi' accostati
+      // fanno la piastrina intera.
+      // La spalla (p.sp) invece porta le piastrine a L, sopra e sotto, che la
+      // fissano al retro della parete: il suo bordo -w/2 e' quello contro la parete
+      // (vedi parete() in template.js), una gamba sul fianco della spalla e una
+      // sul retro della parete.
+      if(p.sp){
+        [0.3, c.h - 0.3].forEach(function(hg){
+          add(box(0.08, 0.2, 0.008, MAT.bordo)).position.set(-c.w/2 + 0.048, y + hg, c.d/2 + 0.004);
+          add(box(0.008, 0.2, 0.08, MAT.bordo)).position.set(-c.w/2 + 0.004, y + hg, c.d/2 + 0.04);
+        });
+      } else {
+        [-1, 1].forEach(function(s){                                        // fuga sul davanti
+          add(box(0.004, c.h - 0.03, 0.002, MAT.bordo)).position.set(s*(c.w/2 - 0.004), y + 0.03 + (c.h - 0.03)/2, c.d/2 + 0.001);
+        });
+        [0.3, c.h - 0.3].forEach(function(hg){
+          [-1, 1].forEach(function(s){
+            add(box(0.06, 0.2, 0.008, MAT.bordo)).position.set(s*(c.w/2 - 0.03), y + hg, -c.d/2 - 0.004);
+          });
+        });
+      }
 
     } else if(c.tipo === 'porta'){
       var tw = c.w, th = c.h;
@@ -2656,46 +2725,280 @@ window.Pezzi = (function(){
         MATL.telaio = new THREE.MeshStandardMaterial({color:0x2f3338, roughness:.5, metalness:.5});
         MATL.parquet= new THREE.MeshStandardMaterial({map:MAT.legno && MAT.legno.map ? MAT.legno.map : null, color:0xb98d5c, roughness:.85});
         MATL.cemento= new THREE.MeshStandardMaterial({color:0xa9adb1, roughness:.95});
+        MATL.ferro  = new THREE.MeshStandardMaterial({color:0x1b1b1d, roughness:.6, metalness:.05});
+        MATL.pannello=new THREE.MeshStandardMaterial({color:0xeeeeea, roughness:.8, side:THREE.DoubleSide});
+        MATL.giunto = new THREE.MeshStandardMaterial({color:0xc9cac6, roughness:.8});
+        MATL.fono   = new THREE.MeshStandardMaterial({color:0x232427, roughness:1, side:THREE.DoubleSide});
+        MATL.doghe  = new THREE.MeshStandardMaterial({color:0x34363a, roughness:.7});
+        MATL.cemScuro=new THREE.MeshStandardMaterial({color:0x3a3c40, roughness:.9});
+        // i colori qui sopra sono scritti come si vedono (sRGB), come in scena.js:
+        // vanno convertiti, se no il nero esce grigio e tutto sembra slavato
+        linearizzaMATL();
       }
       var lp = function(m, w2, h2, d2, x2, y2, z2){ var o = add(box(w2, h2, d2, m)); o.position.set(x2, y2, z2); o.castShadow = false; return o; };
+      // pavimento disegnato su una tela, in metri veri: tavole di legno o scacchi di marmo
+      var pavTela = function(tipo, w2, d2){
+        var px = 96, cw = Math.min(4096, Math.round(w2*px)), ch = Math.min(4096, Math.round(d2*px));
+        var sx = cw/w2, sz = ch/d2;
+        var cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+        var g2 = cv.getContext('2d');
+        if(tipo === 'scacchi'){
+          var lato = 0.5;
+          for(var a = 0; a*lato < w2; a++) for(var b = 0; b*lato < d2; b++){
+            g2.fillStyle = ((a + b) % 2) ? '#1e1f22' : '#e9e8e3';
+            g2.fillRect(a*lato*sx, b*lato*sz, lato*sx + 1, lato*sz + 1);
+          }
+        } else {
+          // tavole da 15 cm per il lungo, con le teste sfalsate
+          var tav = 0.15, seme = 7;
+          var rnd = function(){ seme = (seme*9301 + 49297) % 233280; return seme/233280; };
+          for(var t = 0; t*tav < d2; t++){
+            var xx = -rnd()*2.4;
+            while(xx < w2){
+              var lt = 1.8 + rnd()*1.4, tono = 92 + Math.round(rnd()*30);
+              g2.fillStyle = 'rgb(' + tono + ',' + Math.round(tono*0.86) + ',' + Math.round(tono*0.7) + ')';
+              g2.fillRect(xx*sx, t*tav*sz, lt*sx, tav*sz);
+              g2.fillStyle = 'rgba(60,45,30,.55)';
+              g2.fillRect(xx*sx, t*tav*sz, 2, tav*sz);
+              xx += lt;
+            }
+            g2.fillStyle = 'rgba(50,38,25,.6)'; g2.fillRect(0, t*tav*sz, cw, 1.5);
+          }
+        }
+        var tx = new THREE.CanvasTexture(cv);
+        if(THREE.sRGBEncoding) tx.encoding = THREE.sRGBEncoding;
+        return new THREE.MeshStandardMaterial({map:tx, roughness: tipo === 'scacchi' ? .35 : .85});
+      };
       if(fo === 'container'){
-        lp(MATL.parquet, lw, 0.01, ld, 0, y + 0.005, 0);                         // pavimento
-        lp(MATL.lamiera, lw, lh, 0.04, 0, y + lh/2, -ld/2);                     // parete lunga di dietro
-        [-1, 1].forEach(function(s){ lp(MATL.lamiera, 0.04, lh, ld, s*lw/2, y + lh/2, 0); });   // testate
-        for(var kr = -lw/2 + 0.15; kr < lw/2; kr += 0.3) lp(MATL.lamiera, 0.05, lh - 0.1, 0.03, kr, y + lh/2, -ld/2 + 0.035);   // greche della lamiera
+        // box prefabbricato da cantiere: pannelli bianchi, finestra con le sbarre
+        // sulla parete di fondo e porta a vetri su una testata
+        lp(MATL.cemento, lw, 0.01, ld, 0, y + 0.005, 0);                         // pavimento
+        lp(MATL.pannello, lw, lh, 0.06, 0, y + lh/2, -ld/2 - 0.03);              // parete di fondo
+        [-1, 1].forEach(function(s){ lp(MATL.pannello, 0.06, lh, ld, s*(lw/2 + 0.03), y + lh/2, 0); });   // testate
+        for(var kr = -lw/2 + 1.1; kr < lw/2 - 0.1; kr += 1.1) lp(MATL.giunto, 0.03, lh, 0.01, kr, y + lh/2, -ld/2 + 0.005);   // giunti dei pannelli
+        lp(MATL.giunto, lw, 0.1, 0.02, 0, y + 0.05, -ld/2 + 0.01);               // battiscopa
+        // finestra: telaio bianco, vetro e sbarre
+        var fx = -lw/4, fy = y + 1.55;
+        lp(MATL.vetro, 1.2, 1.0, 0.02, fx, fy, -ld/2 + 0.02);
+        [[1.3, 0.07, 0, 0.53], [1.3, 0.07, 0, -0.53], [0.07, 1.13, 0.63, 0], [0.07, 1.13, -0.63, 0]].forEach(function(f){
+          lp(MATL.pannello, f[0], f[1], 0.06, fx + f[2], fy + f[3], -ld/2 + 0.03);
+        });
+        for(var kb = -0.45; kb <= 0.46; kb += 0.15) lp(MATL.metallo, 0.015, 1.0, 0.015, fx + kb, fy, -ld/2 + 0.07);
+        // porta a vetri sulla testata destra
+        var pz = ld/2 - 1.2;
+        lp(MATL.vetro, 0.02, 2.0, 0.85, lw/2 - 0.01, y + 1.05, pz);
+        [-0.46, 0.46].forEach(function(dz){ lp(MATL.pannello, 0.07, 2.1, 0.07, lw/2 - 0.03, y + 1.05, pz + dz); });
+        lp(MATL.pannello, 0.07, 0.07, 0.99, lw/2 - 0.03, y + 2.1, pz);
+        lp(MATL.metallo, 0.04, 0.03, 0.15, lw/2 - 0.08, y + 1.05, pz - 0.3);     // maniglia
         var tc = lp(MATL.tetto, lw, 0.04, ld, 0, y + lh, 0); tc.receiveShadow = false;
-        lp(MATL.telaio, lw, 0.12, 0.12, 0, y + lh - 0.06, ld/2 - 0.06);         // trave di bordo sul lato aperto
-        lp(MATL.telaio, lw, 0.12, 0.12, 0, y + 0.06, ld/2 - 0.06);
+        lp(MATL.pannello, lw + 0.12, 0.15, 0.12, 0, y + lh - 0.075, ld/2 - 0.06);   // trave di bordo sul lato aperto
+        lp(MATL.pannello, lw + 0.12, 0.1, 0.12, 0, y + 0.05, ld/2 - 0.06);
       } else if(fo === 'serra'){
-        lp(MATL.cemento, lw, 0.01, ld, 0, y + 0.005, 0);
+        // serra in ferro battuto nero e vetro, pavimento in tavole di legno: sotto
+        // ogni capriata un arco, e lungo le gronde la fascia coi cerchi
+        lp(pavTela('legno', lw, ld), lw, 0.01, ld, 0, y + 0.005, 0);
         var colmo = Math.min(1.4, ld*0.18), nX = Math.max(2, Math.round(lw/2.5));
+        var lf = Math.hypot(ld/2, colmo), ang = Math.atan2(colmo, ld/2);
+        var hA = colmo + 0.55, gArco = new THREE.TorusGeometry(ld/2, 0.035, 6, 40, Math.PI);
         for(var ks = 0; ks <= nX; ks++){
           var xs = -lw/2 + ks*lw/nX;
-          [-1, 1].forEach(function(s){ lp(MATL.telaio, 0.06, lh, 0.06, xs, y + lh/2, s*ld/2); });
+          [-1, 1].forEach(function(s){ lp(MATL.ferro, 0.09, lh, 0.09, xs, y + lh/2, s*ld/2); });
           // capriata: due falde fino al colmo
-          var lf = Math.hypot(ld/2, colmo);
           [-1, 1].forEach(function(s){
-            var f = lp(MATL.telaio, 0.05, 0.05, lf, xs, y + lh + colmo/2, s*ld/4);
-            f.rotation.x = s*Math.atan2(colmo, ld/2);
+            var f = lp(MATL.ferro, 0.07, 0.07, lf, xs, y + lh + colmo/2, s*ld/4);
+            f.rotation.x = s*ang;
           });
+          // arco sotto la capriata, da gronda a gronda
+          var arco = add(new THREE.Mesh(gArco, MATL.ferro));
+          arco.rotation.y = Math.PI/2; arco.scale.set(1, hA/(ld/2), 1);
+          arco.position.set(xs, y + lh - 0.55, 0); arco.castShadow = false;
         }
-        [-1, 1].forEach(function(s){ lp(MATL.telaio, lw, 0.06, 0.06, 0, y + lh, s*ld/2); });   // gronde
-        lp(MATL.telaio, lw, 0.06, 0.06, 0, y + lh + colmo, 0);                              // colmo
+        [-1, 1].forEach(function(s){
+          lp(MATL.ferro, lw, 0.08, 0.08, 0, y + lh, s*ld/2);                       // gronda
+          lp(MATL.ferro, lw, 0.05, 0.05, 0, y + lh - 0.42, s*ld/2);                // fascia sotto la gronda
+          lp(MATL.ferro, lw, 0.04, 0.04, 0, y + 1.0, s*ld/2);                      // traverso basso dei vetri
+        });
+        // porta d'ingresso a due ante, a meta' del lato corto -lw/2 (dalla parte
+        // opposta a dove di solito sta il palco): ante in ferro e vetro aperte verso
+        // fuori, cosi' nel disegno si capisce da dove si entra
+        var pL = 1.8, pH = 2.5;
+        [-1, 1].forEach(function(s){
+          lp(MATL.ferro, 0.05, 0.05, ld, s*lw/2, y + lh - 0.42, 0);
+          if(s < 0){                                                    // traverso basso interrotto dalla porta
+            var tl = (ld - pL)/2;
+            [-1, 1].forEach(function(t){ lp(MATL.ferro, 0.04, 0.04, tl, s*lw/2, y + 1.0, t*(pL/2 + tl/2)); });
+          } else lp(MATL.ferro, 0.04, 0.04, ld, s*lw/2, y + 1.0, 0);
+          for(var kz = -ld/2 + 1.25; kz < ld/2 - 0.1; kz += 1.25){
+            if(s < 0 && Math.abs(kz) < pL/2 + 0.1) continue;            // niente montanti davanti alla porta
+            lp(MATL.ferro, 0.05, lh, 0.05, s*lw/2, y + lh/2, kz);
+          }
+        });
+        var xP = -lw/2;
+        [-1, 1].forEach(function(t){ lp(MATL.ferro, 0.08, pH, 0.08, xP, y + pH/2, t*(pL/2 + 0.04)); });   // stipiti
+        lp(MATL.ferro, 0.08, 0.1, pL + 0.16, xP, y + pH + 0.05, 0);                                      // architrave
+        [-1, 1].forEach(function(t){
+          // anta: telaio, vetro e maniglia, girata di 60 gradi attorno al cardine
+          var anta = new THREE.Group(), aL = pL/2;
+          var pz2 = function(w3, h3, d3, m3, x3, y3, z3){ var o3 = new THREE.Mesh(new THREE.BoxGeometry(w3, h3, d3), m3); o3.position.set(x3, y3, z3); anta.add(o3); return o3; };
+          pz2(0.04, pH - 0.02, 0.05, MATL.ferro, 0, pH/2, -t*0.025);
+          pz2(0.04, pH - 0.02, 0.05, MATL.ferro, 0, pH/2, -t*(aL - 0.025));
+          pz2(0.04, 0.05, aL, MATL.ferro, 0, pH - 0.03, -t*aL/2);
+          pz2(0.04, 0.05, aL, MATL.ferro, 0, 0.03, -t*aL/2);
+          pz2(0.04, 0.05, aL, MATL.ferro, 0, 1.0, -t*aL/2);
+          pz2(0.01, pH - 0.1, aL - 0.06, MATL.vetro, 0, pH/2, -t*aL/2);
+          pz2(0.06, 0.3, 0.03, MATL.ferro, -0.04, 1.05, -t*(aL - 0.1));                                // maniglione
+          anta.position.set(xP, y, t*pL/2);
+          anta.rotation.y = t*Math.PI/3;                                // si apre verso fuori
+          add(anta);
+        });
+        // cerchi decorativi fra gronda e fascia, sui due lati lunghi
+        var rC = 0.18, gCer = new THREE.TorusGeometry(rC, 0.014, 5, 18);
+        [-1, 1].forEach(function(s){
+          for(var kc = -lw/2 + rC + 0.03; kc < lw/2 - rC; kc += 2*rC + 0.03){
+            var ce = add(new THREE.Mesh(gCer, MATL.ferro));
+            ce.position.set(kc, y + lh - 0.21, s*ld/2); ce.castShadow = false;
+          }
+        });
+        lp(MATL.ferro, lw, 0.07, 0.07, 0, y + lh + colmo, 0);                              // colmo
+        // trave ad anelli al centro, per il lungo, appena sotto il colmo: ci si
+        // agganciano gli argani che tengono la truss
+        var yAn = y + lh + colmo - 0.1;
+        lp(MATL.ferro, lw, 0.06, 0.06, 0, yAn, 0);
+        lp(MATL.ferro, lw, 0.06, 0.06, 0, yAn - 2*rC - 0.08, 0);
+        for(var ka = -lw/2 + rC + 0.03; ka < lw/2 - rC; ka += 2*rC + 0.03){
+          var an = add(new THREE.Mesh(gCer, MATL.ferro));
+          an.position.set(ka, yAn - rC - 0.04, 0); an.castShadow = false;
+        }
         // vetri: pareti e tetto
         [-1, 1].forEach(function(s){ lp(MATL.vetro, lw, lh, 0.01, 0, y + lh/2, s*ld/2); });
-        [-1, 1].forEach(function(s){ lp(MATL.vetro, 0.01, lh, ld, s*lw/2, y + lh/2, 0); });
-        var lf2 = Math.hypot(ld/2, colmo);
+        lp(MATL.vetro, 0.01, lh, ld, lw/2, y + lh/2, 0);
+        var tv = (ld - pL)/2;                                           // dal lato della porta il vetro lascia il vano
+        [-1, 1].forEach(function(t){ lp(MATL.vetro, 0.01, lh, tv, -lw/2, y + lh/2, t*(pL/2 + tv/2)); });
+        lp(MATL.vetro, 0.01, lh - pH - 0.1, pL, -lw/2, y + pH + 0.1 + (lh - pH - 0.1)/2, 0);
         [-1, 1].forEach(function(s){
-          var v2 = lp(MATL.vetro, lw, 0.01, lf2, 0, y + lh + colmo/2, s*ld/4);
-          v2.rotation.x = s*Math.atan2(colmo, ld/2); v2.receiveShadow = false;
+          var v2 = lp(MATL.vetro, lw, 0.01, lf, 0, y + lh + colmo/2, s*ld/4);
+          v2.rotation.x = s*ang; v2.receiveShadow = false;
         });
       } else {
         // stanza: pavimento, parete di fondo e parete di sinistra, con il battiscopa
-        lp(p.pav === 'grigio' ? MATL.cemento : MATL.parquet, lw, 0.01, ld, 0, y + 0.005, 0);
-        lp(MATL.muro, lw, lh, 0.12, 0, y + lh/2, -ld/2 - 0.06);
-        lp(MATL.muro, 0.12, lh, ld + 0.12, -lw/2 - 0.06, y + lh/2, -0.06);
-        lp(MATL.telaio, lw, 0.08, 0.015, 0, y + 0.04, -ld/2 + 0.008);
-        lp(MATL.telaio, 0.015, 0.08, ld, -lw/2 + 0.008, y + 0.04, 0);
+        var mPav = p.pav === 'grigio' ? (p.pareti === 'fono' ? MATL.cemScuro : MATL.cemento) :(p.pav === 'scacchi' ? pavTela('scacchi', lw, ld) : MATL.parquet);
+        lp(mPav, lw, 0.01, ld, 0, y + 0.005, 0);
+        var mMuro = p.pareti === 'fono' ? MATL.fono : MATL.muro;
+        lp(mMuro, lw, lh, 0.12, 0, y + lh/2, -ld/2 - 0.06);
+        lp(mMuro, 0.12, lh, ld + 0.12, -lw/2 - 0.06, y + lh/2, -0.06);
+        if(p.pareti === 'fono'){
+          // studio: in mezzo alla parete di fondo il pannello a doghe, sul resto
+          // la spugna fonoassorbente a bugne
+          var wD = Math.min(lw - 1, 4.2);
+          lp(MATL.doghe, wD, lh - 0.4, 0.03, 0, y + (lh - 0.4)/2, -ld/2 + 0.015);
+          for(var kd = -wD/2 + 0.04; kd < wD/2; kd += 0.08) lp(MATL.fono, 0.02, lh - 0.4, 0.01, kd, y + (lh - 0.4)/2, -ld/2 + 0.035);
+          var gB = new THREE.SphereGeometry(0.035, 6, 4);
+          var bugne = function(x0, x1, z0, z1, piano){
+            for(var u1 = x0; u1 <= x1; u1 += 0.25) for(var v1 = 0.2; v1 < lh; v1 += 0.25){
+              if(!piano && Math.abs(u1) < wD/2 + 0.05 && v1 < lh - 0.4) continue;
+              var bg = add(new THREE.Mesh(gB, MATL.fono)); bg.castShadow = false;
+              if(piano === 'x') bg.position.set(-lw/2 + 0.005, y + v1, u1); else bg.position.set(u1, y + v1, -ld/2 + 0.005);
+            }
+          };
+          bugne(-lw/2 + 0.15, lw/2 - 0.15, 0, 0, null);
+          bugne(-ld/2 + 0.15, ld/2 - 0.15, 0, 0, 'x');
+        } else {
+          lp(MATL.telaio, lw, 0.08, 0.015, 0, y + 0.04, -ld/2 + 0.008);
+          lp(MATL.telaio, 0.015, 0.08, ld, -lw/2 + 0.008, y + 0.04, 0);
+        }
+      }
+
+    } else if(c.tipo === 'pianta'){
+      // pianta (tipo dracena) in un'aiuola: terra scura a filo pavimento con
+      // le foglie lunghe e strette che si aprono a ventaglio
+      var aw = p.w || c.w, ad = p.d || c.d, ah = p.h || c.h;
+      if(!MATL.terra){
+        MATL.terra  = new THREE.MeshStandardMaterial({color:0x3a2c20, roughness:1});
+        MATL.foglia = new THREE.MeshStandardMaterial({color:0x35602c, roughness:.75, side:THREE.DoubleSide});
+        MATL.foglia2= new THREE.MeshStandardMaterial({color:0x6a4436, roughness:.75, side:THREE.DoubleSide});
+        linearizzaMATL();
+      }
+      var te = add(box(aw, 0.012, ad, MATL.terra)); te.position.set(0, y + 0.006, 0);
+      var semeP = 11, rndP = function(){ semeP = (semeP*9301 + 49297) % 233280; return semeP/233280; };
+      var gF = new THREE.PlaneGeometry(0.05, 1); gF.translate(0, 0.5, 0);
+      [[-aw*0.18, -ad*0.15], [aw*0.2, ad*0.12], [0, 0]].forEach(function(cespo, ic){
+        for(var kf = 0; kf < 50; kf++){
+          var lF = ah*(0.55 + rndP()*0.5)*(ic === 2 ? 1.1 : 0.9);
+          var fo2 = add(new THREE.Mesh(gF, rndP() < 0.25 ? MATL.foglia2 : MATL.foglia));
+          fo2.scale.y = lF;
+          fo2.position.set(cespo[0], y + 0.01, cespo[1]);
+          fo2.rotation.order = 'YXZ';
+          fo2.rotation.y = rndP()*Math.PI*2;
+          fo2.rotation.x = 0.15 + rndP()*0.95;                 // piu' o meno aperta
+          fo2.castShadow = false;
+        }
+      });
+
+    } else if(c.tipo === 'softsteel'){
+      // fascia nera a V: dal punto di aggancio (in alto, al centro) scende sui due
+      // lati del traliccio, FUORI dai correnti alti (a +-0,12 m, asse x del pezzo),
+      // e passa sotto di loro. La fascia e' larga 5 cm nel verso del traliccio e
+      // sottile di taglio, cosi' non entra nei tubi. p.giu = di quanto scende
+      // fino al fondo dei correnti alti, in metri
+      var gS = p.giu || 0.62, mS = MAT.cinghia, hw = 0.175;
+      [-1, 1].forEach(function(s){
+        var lS = Math.hypot(hw, gS), gamba = add(box(0.006, lS, 0.05, mS));
+        gamba.position.set(s*hw/2, y - gS/2, 0);
+        gamba.rotation.z = s*Math.atan2(hw, gS);
+      });
+      add(box(2*hw + 0.006, 0.006, 0.05, mS)).position.set(0, y - gS - 0.004, 0);  // giro sotto i correnti
+
+    } else if(c.tipo === 'persona' || c.tipo === 'pubblico'){
+      // Persone per dare la misura al cliente: sagome semplici (gambe, busto,
+      // braccia, testa), vestiti di colori diversi, alte tra 1,65 e 1,85.
+      // Guardano verso z negativo, cioe' verso il palco. Il seme viene dall'id del
+      // pezzo: la stessa persona resta uguale da una foto all'altra.
+      var semeU = 7 + (p.id || 1)*131, rndU = function(){ semeU = (semeU*9301 + 49297) % 233280; return semeU/233280; };
+      var COL = {mag:[0x2b4c7e, 0x8c2f2f, 0xd9d4c7, 0x2f5d3a, 0x4a4a4a, 0xc9a227, 0x6b4f8a, 0xf2f2ee, 0x1f1f22],
+                 pan:[0x1f2a3a, 0x2b2b2b, 0x4a4f57, 0x6b5b45, 0x34405a],
+                 pel:[0xe0b899, 0xc68f6a, 0x8d5a3b, 0xf1cfb5],
+                 cap:[0x2a1d14, 0x5a3a22, 0x111111, 0x8a6a3a, 0x9a9a9a]};
+      var matU = function(hex){
+        var kU = 'pers' + hex;
+        if(!MATL[kU]){ MATL[kU] = new THREE.MeshStandardMaterial({color:hex, roughness:.85}); linearizzaMATL(); }
+        return MATL[kU];
+      };
+      var scegli = function(a){ return a[Math.floor(rndU()*a.length) % a.length]; };
+      var gGamba = new THREE.CylinderGeometry(0.075, 0.062, 1, 8), gBraccio = new THREE.CylinderGeometry(0.05, 0.042, 1, 8);
+      var gBusto = new THREE.CylinderGeometry(0.19, 0.16, 1, 12), gTesta = new THREE.SphereGeometry(0.105, 14, 10);
+      var omino = function(ox, oz, ry){
+        var s = (1.65 + rndU()*0.2)/1.75;
+        var mM = matU(scegli(COL.mag)), mP = matU(scegli(COL.pan)), mPe = matU(scegli(COL.pel)), mC = matU(scegli(COL.cap));
+        var parti = [];
+        [-1, 1].forEach(function(sx){
+          var ga = add(new THREE.Mesh(gGamba, mP)); ga.scale.set(1, 0.86, 1); ga.position.set(sx*0.095, 0.43, 0); parti.push(ga);
+          var br = add(new THREE.Mesh(gBraccio, mM)); br.scale.set(1, 0.6, 1); br.position.set(sx*0.235, 1.13, 0);
+          br.rotation.z = sx*0.08; parti.push(br);
+          var ma = add(new THREE.Mesh(gTesta, mPe)); ma.scale.set(0.42, 0.5, 0.42); ma.position.set(sx*0.25, 0.8, 0); parti.push(ma);
+        });
+        var bu = add(new THREE.Mesh(gBusto, mM)); bu.scale.set(1, 0.6, 0.62); bu.position.set(0, 1.15, 0); parti.push(bu);
+        var te2 = add(new THREE.Mesh(gTesta, mPe)); te2.position.set(0, 1.6, 0); parti.push(te2);
+        var ca = add(new THREE.Mesh(gTesta, mC)); ca.scale.set(1.04, 0.6, 1.06); ca.position.set(0, 1.66, 0.012); parti.push(ca);
+        // tutta la persona: scala, giro e posto
+        var cosR = Math.cos(ry), sinR = Math.sin(ry);
+        parti.forEach(function(o){
+          var lx = o.position.x*s, lz = o.position.z*s;
+          o.position.set(ox + lx*cosR + lz*sinR, y + o.position.y*s, oz - lx*sinR + lz*cosR);
+          o.scale.multiplyScalar(s);
+          o.rotation.y += ry;
+        });
+      };
+      if(c.tipo === 'persona') omino(0, 0, 0);
+      else {
+        // pubblico: file non perfette, a circa 75 cm l'uno dall'altro
+        var pw = p.w || c.w, pd2 = p.d || c.d;
+        var nc = Math.max(1, Math.floor(pw/0.75)), nr = Math.max(1, Math.floor(pd2/0.75));
+        for(var ir = 0; ir < nr; ir++) for(var icn = 0; icn < nc; icn++){
+          if(rndU() < 0.12) continue;                                     // qualche buco
+          omino(-pw/2 + (icn + 0.5)*pw/nc + (rndU() - 0.5)*0.3,
+                -pd2/2 + (ir + 0.5)*pd2/nr + (rndU() - 0.5)*0.3,
+                (rndU() - 0.5)*0.6);
+        }
       }
 
     // ---------------- TELO ----------------
@@ -3009,7 +3312,7 @@ window.Pezzi = (function(){
 })();
 
 </script>
-<script>window.PROGETTO = {"nome":"Sanremo 2027 - Pro Music","data":"2026-12-10T15:43:26.476Z","pezzi":[{"id":1,"t":"ped2x1","x":-24.25,"z":-0.25,"q":100,"r":0,"str":1,"ns":"Container regia unificata radio"},{"id":2,"t":"ped2x1","x":-21.75,"z":-0.25,"q":100,"r":0,"str":1,"ns":"Container regia unificata radio"},{"id":3,"t":"ped2x1","x":-19.25,"z":-0.25,"q":100,"r":0,"str":1,"ns":"Container regia unificata radio"},{"id":4,"t":"ped2x1","x":-16.75,"z":-0.25,"q":100,"r":0,"str":1,"ns":"Container regia unificata radio"},{"id":5,"t":"ped1x1","x":-14.75,"z":-0.25,"q":100,"r":0,"str":1,"ns":"Container regia unificata radio"},{"id":6,"t":"ped1x1","x":-13.25,"z":-0.25,"q":100,"r":0,"str":1,"ns":"Container regia unificata radio"},{"id":7,"t":"ped2x1","x":-3,"z":0,"q":60,"r":1,"str":2,"ns":"Serra"},{"id":8,"t":"ped2x1","x":-2,"z":0,"q":60,"r":1,"str":2,"ns":"Serra"},{"id":9,"t":"ped2x1","x":-1,"z":0,"q":60,"r":1,"str":2,"ns":"Serra"},{"id":10,"t":"ped2x1","x":0,"z":0,"q":60,"r":1,"str":2,"ns":"Serra"},{"id":11,"t":"ped2x1","x":1,"z":0,"q":60,"r":1,"str":2,"ns":"Serra"},{"id":12,"t":"ped2x1","x":2,"z":0,"q":60,"r":1,"str":2,"ns":"Serra"},{"id":13,"t":"ped2x1","x":3,"z":0,"q":60,"r":1,"str":2,"ns":"Serra"},{"id":14,"t":"ped1x05","x":-3.75,"z":0.5,"q":60,"r":1,"str":2,"ns":"Serra"},{"id":15,"t":"ped1x05","x":3.75,"z":0.5,"q":60,"r":1,"str":2,"ns":"Serra"},{"id":16,"t":"ped2x1","x":-2.5,"z":-1.5,"q":160,"r":0,"str":2,"ns":"Serra"},{"id":17,"t":"ped2x1","x":-0.5,"z":-1.5,"q":160,"r":0,"str":2,"ns":"Serra"},{"id":18,"t":"ped2x1","x":1.5,"z":-1.5,"q":160,"r":0,"str":2,"ns":"Serra"},{"id":19,"t":"ped1x1","x":3,"z":-1.5,"q":160,"r":0,"str":2,"ns":"Serra"},{"id":20,"t":"scala","x":-4.1,"z":-0.5,"q":60,"r":3,"str":2,"ns":"Serra"},{"id":21,"t":"scala","x":-4.1,"z":-1.5,"q":160,"r":3,"str":2,"ns":"Serra"},{"id":22,"t":"ped2x1","x":-1,"z":6,"q":100,"r":0,"str":2,"ns":"Serra"},{"id":23,"t":"ped2x1","x":1,"z":6,"q":100,"r":0,"str":2,"ns":"Serra"},{"id":24,"t":"tr29_3","x":-4.145,"z":-2.4,"q":0,"r":0,"str":2,"ns":"Serra","v":1},{"id":25,"t":"tr29_025","x":-4.145,"z":-2.4,"q":300,"r":0,"str":2,"ns":"Serra","v":1},{"id":26,"t":"cubo29","x":-4.145,"z":-2.4,"q":325,"r":0,"str":2,"ns":"Serra"},{"id":27,"t":"tr29_05","x":-3.7499999999999996,"z":-2.4,"q":325,"r":0,"str":2,"ns":"Serra"},{"id":28,"t":"tr29_3","x":4.145,"z":-2.4,"q":0,"r":0,"str":2,"ns":"Serra","v":1},{"id":29,"t":"tr29_025","x":4.145,"z":-2.4,"q":300,"r":0,"str":2,"ns":"Serra","v":1},{"id":30,"t":"cubo29","x":4.145,"z":-2.4,"q":325,"r":0,"str":2,"ns":"Serra"},{"id":31,"t":"tr29_05","x":3.7499999999999996,"z":-2.4,"q":325,"r":0,"str":2,"ns":"Serra"},{"id":32,"t":"tr29_4","x":-5,"z":1.75,"q":300,"r":0,"str":2,"ns":"Serra"},{"id":33,"t":"tr29_4","x":-1,"z":1.75,"q":300,"r":0,"str":2,"ns":"Serra"},{"id":34,"t":"tr29_4","x":3,"z":1.75,"q":300,"r":0,"str":2,"ns":"Serra"},{"id":35,"t":"tr29_2","x":6,"z":1.75,"q":300,"r":0,"str":2,"ns":"Serra"},{"id":36,"t":"ped2x1","x":15,"z":-1,"q":20,"r":0,"str":3,"ns":"Villa - Studio 2 Radio 101"},{"id":37,"t":"ped2x1","x":15,"z":0,"q":20,"r":0,"str":3,"ns":"Villa - Studio 2 Radio 101"},{"id":38,"t":"ped2x1","x":15,"z":1,"q":20,"r":0,"str":3,"ns":"Villa - Studio 2 Radio 101"},{"id":39,"t":"ped2x1","x":17,"z":-1,"q":20,"r":0,"str":3,"ns":"Villa - Studio 2 Radio 101"},{"id":40,"t":"ped2x1","x":17,"z":0,"q":20,"r":0,"str":3,"ns":"Villa - Studio 2 Radio 101"},{"id":41,"t":"ped2x1","x":17,"z":1,"q":20,"r":0,"str":3,"ns":"Villa - Studio 2 Radio 101"},{"id":51,"t":"container","x":-19,"z":0.6,"q":0,"r":0,"str":1,"ns":"Container regia unificata radio","w":14,"d":3},{"id":52,"t":"serraV","x":0,"z":1.75,"q":0,"r":0,"str":2,"ns":"Serra","w":16,"d":12,"h":3.5},{"id":53,"t":"stanza","x":15.5,"z":-0.25,"q":0,"r":0,"str":3,"ns":"Villa - Studio 2 Radio 101","w":7,"d":5.5,"h":3.2},{"id":54,"t":"stanza","x":25.2,"z":-0.5,"q":0,"r":0,"str":4,"ns":"Studio 1 - Radio 105","w":6,"d":4,"h":3.2,"pav":"grigio"},{"id":55,"t":"targa","x":-27.6,"z":2.2,"q":0,"r":0,"str":1,"ns":"Container regia unificata radio","testo":"CONTAINER REGIA RADIO"},{"id":56,"t":"targa","x":-6,"z":8.6,"q":0,"r":0,"str":2,"ns":"Serra","testo":"SERRA"},{"id":57,"t":"targa","x":10.8,"z":2.6,"q":0,"r":0,"str":3,"ns":"Villa - Studio 2 Radio 101","testo":"VILLA - STUDIO 2 - RADIO 101"},{"id":58,"t":"targa","x":20.7,"z":1.6,"q":0,"r":0,"str":4,"ns":"Studio 1 - Radio 105","testo":"STUDIO 1 - RADIO 105"},{"id":59,"t":"piastra","x":24.055,"z":0,"q":0,"r":0,"str":4,"ns":"Studio 1 - Radio 105"},{"id":60,"t":"tr29_15","x":24.055,"z":0,"q":1,"r":0,"str":4,"ns":"Studio 1 - Radio 105","v":1},{"id":61,"t":"cubo29","x":24.055,"z":0,"q":151,"r":0,"str":4,"ns":"Studio 1 - Radio 105"},{"id":62,"t":"piastra","x":26.345,"z":0,"q":0,"r":0,"str":4,"ns":"Studio 1 - Radio 105"},{"id":63,"t":"tr29_15","x":26.345,"z":0,"q":1,"r":0,"str":4,"ns":"Studio 1 - Radio 105","v":1},{"id":64,"t":"cubo29","x":26.345,"z":0,"q":151,"r":0,"str":4,"ns":"Studio 1 - Radio 105"},{"id":65,"t":"tr29_2","x":25.2,"z":0,"q":151,"r":0,"str":4,"ns":"Studio 1 - Radio 105"},{"id":66,"t":"zavorra","x":23.585,"z":0.28,"q":0,"r":0,"str":4,"ns":"Studio 1 - Radio 105"},{"id":67,"t":"zavorra","x":23.585,"z":-0.28,"q":0,"r":0,"str":4,"ns":"Studio 1 - Radio 105"},{"id":68,"t":"zavorra","x":26.815,"z":0.28,"q":0,"r":0,"str":4,"ns":"Studio 1 - Radio 105"},{"id":69,"t":"zavorra","x":26.815,"z":-0.28,"q":0,"r":0,"str":4,"ns":"Studio 1 - Radio 105"},{"id":70,"t":"paranco","x":-5.333,"z":1.75,"q":475,"r":0,"giu":1.24,"str":2,"ns":"Serra"},{"id":71,"t":"paranco","x":-2.667,"z":1.75,"q":475,"r":0,"giu":1.24,"str":2,"ns":"Serra"},{"id":72,"t":"paranco","x":2.667,"z":1.75,"q":475,"r":0,"giu":1.24,"str":2,"ns":"Serra"},{"id":73,"t":"paranco","x":5.333,"z":1.75,"q":475,"r":0,"giu":1.24,"str":2,"ns":"Serra"},{"id":74,"t":"tr29_4","x":-1.5,"z":-2.4,"q":325,"r":0,"str":2,"ns":"Serra"},{"id":75,"t":"tr29_3","x":2,"z":-2.4,"q":325,"r":0,"str":2,"ns":"Serra"}],"grafiche":{},"atmosfera":"tramonto","planimetria":null,"fondo":"asfalto"};</script>
+<script>window.PROGETTO = {"nome":"Sanremo 2027 - Pro Music","data":"2026-12-14T09:02:34.239Z","pezzi":[{"id":1,"t":"ped2x1","x":-21.5,"z":-1.4,"q":100,"r":0,"str":1,"ns":"Container regia unificata radio"},{"id":2,"t":"ped2x1","x":-19.5,"z":-1.4,"q":100,"r":0,"str":1,"ns":"Container regia unificata radio"},{"id":3,"t":"ped2x1","x":-20.5,"z":1.6,"q":100,"r":1,"str":1,"ns":"Container regia unificata radio"},{"id":4,"t":"ped2x1","x":-19.5,"z":1.6,"q":100,"r":1,"str":1,"ns":"Container regia unificata radio"},{"id":5,"t":"ped1x1","x":-18,"z":-1.4,"q":100,"r":0,"str":1,"ns":"Container regia unificata radio"},{"id":6,"t":"ped1x1","x":-17,"z":-1.4,"q":100,"r":0,"str":1,"ns":"Container regia unificata radio"},{"id":7,"t":"ped2x1","x":-2,"z":0,"q":60,"r":1,"str":2,"ns":"Serra"},{"id":8,"t":"ped2x1","x":-1,"z":0,"q":60,"r":1,"str":2,"ns":"Serra"},{"id":9,"t":"ped2x1","x":0,"z":0,"q":60,"r":1,"str":2,"ns":"Serra"},{"id":10,"t":"ped2x1","x":1,"z":0,"q":60,"r":1,"str":2,"ns":"Serra"},{"id":11,"t":"ped2x1","x":2,"z":0,"q":60,"r":1,"str":2,"ns":"Serra"},{"id":12,"t":"ped2x1","x":3,"z":0,"q":60,"r":1,"str":2,"ns":"Serra"},{"id":13,"t":"ped2x1","x":4,"z":0,"q":60,"r":1,"str":2,"ns":"Serra"},{"id":14,"t":"ped1x05","x":-2.75,"z":0.5,"q":60,"r":1,"str":2,"ns":"Serra"},{"id":15,"t":"ped1x05","x":4.75,"z":0.5,"q":60,"r":1,"str":2,"ns":"Serra"},{"id":16,"t":"ped2x1","x":-1.5,"z":-1.5,"q":160,"r":0,"str":2,"ns":"Serra"},{"id":17,"t":"ped2x1","x":0.5,"z":-1.5,"q":160,"r":0,"str":2,"ns":"Serra"},{"id":18,"t":"ped2x1","x":2.5,"z":-1.5,"q":160,"r":0,"str":2,"ns":"Serra"},{"id":19,"t":"ped1x1","x":4,"z":-1.5,"q":160,"r":0,"str":2,"ns":"Serra"},{"id":20,"t":"scala","x":-3.1,"z":-0.5,"q":60,"r":3,"str":2,"ns":"Serra"},{"id":21,"t":"scala","x":-3.1,"z":-1.5,"q":160,"r":3,"str":2,"ns":"Serra"},{"id":22,"t":"ped2x1","x":0,"z":9,"q":100,"r":0,"str":2,"ns":"Serra"},{"id":23,"t":"ped2x1","x":2,"z":9,"q":100,"r":0,"str":2,"ns":"Serra"},{"id":24,"t":"tr29_3","x":-3.145,"z":-2.4,"q":0,"r":0,"str":2,"ns":"Serra","v":1},{"id":25,"t":"tr29_025","x":-3.145,"z":-2.4,"q":300,"r":0,"str":2,"ns":"Serra","v":1},{"id":26,"t":"cubo29","x":-3.145,"z":-2.4,"q":325,"r":0,"str":2,"ns":"Serra"},{"id":27,"t":"tr29_05","x":-2.75,"z":-2.4,"q":325,"r":0,"str":2,"ns":"Serra"},{"id":28,"t":"tr29_3","x":5.145,"z":-2.4,"q":0,"r":0,"str":2,"ns":"Serra","v":1},{"id":29,"t":"tr29_025","x":5.145,"z":-2.4,"q":300,"r":0,"str":2,"ns":"Serra","v":1},{"id":30,"t":"cubo29","x":5.145,"z":-2.4,"q":325,"r":0,"str":2,"ns":"Serra"},{"id":31,"t":"tr29_05","x":4.75,"z":-2.4,"q":325,"r":0,"str":2,"ns":"Serra"},{"id":32,"t":"tr29_4","x":-4,"z":5,"q":351,"r":0,"str":2,"ns":"Serra"},{"id":33,"t":"tr29_4","x":0,"z":5,"q":351,"r":0,"str":2,"ns":"Serra"},{"id":34,"t":"tr29_4","x":4,"z":5,"q":351,"r":0,"str":2,"ns":"Serra"},{"id":35,"t":"tr29_2","x":7,"z":5,"q":351,"r":0,"str":2,"ns":"Serra"},{"id":36,"t":"ped2x1","x":18,"z":-1,"q":20,"r":0,"str":3,"ns":"Villa - Studio 2 Radio 101"},{"id":37,"t":"ped2x1","x":18,"z":0,"q":20,"r":0,"str":3,"ns":"Villa - Studio 2 Radio 101"},{"id":38,"t":"ped2x1","x":18,"z":1,"q":20,"r":0,"str":3,"ns":"Villa - Studio 2 Radio 101"},{"id":39,"t":"ped2x1","x":20,"z":-1,"q":20,"r":0,"str":3,"ns":"Villa - Studio 2 Radio 101"},{"id":40,"t":"ped2x1","x":20,"z":0,"q":20,"r":0,"str":3,"ns":"Villa - Studio 2 Radio 101"},{"id":41,"t":"ped2x1","x":20,"z":1,"q":20,"r":0,"str":3,"ns":"Villa - Studio 2 Radio 101"},{"id":51,"t":"container","x":-19,"z":0.6,"q":0,"r":0,"str":1,"ns":"Container regia unificata radio","w":8,"d":5,"h":2.7},{"id":52,"t":"serraV","x":1,"z":5,"q":0,"r":0,"str":2,"ns":"Serra","w":26,"d":16,"h":3.5},{"id":53,"t":"stanza","x":18.5,"z":-0.25,"q":0,"r":0,"str":3,"ns":"Villa - Studio 2 Radio 101","w":7,"d":5.5,"h":3.2,"pav":"scacchi"},{"id":54,"t":"stanza","x":28.2,"z":-0.5,"q":0,"r":0,"str":4,"ns":"Studio 1 - Radio 105","w":6,"d":4,"h":3.2,"pav":"grigio","pareti":"fono"},{"id":55,"t":"targa","x":-24.8,"z":3.8,"q":0,"r":0,"str":1,"ns":"Container regia unificata radio","testo":"CONTAINER REGIA RADIO"},{"id":56,"t":"targa","x":-8,"z":-4.5,"q":0,"r":0,"str":2,"ns":"Serra","testo":"SERRA"},{"id":57,"t":"targa","x":15.6,"z":3.65,"q":0,"r":0,"str":3,"ns":"Villa - Studio 2 Radio 101","testo":"VILLA - STUDIO 2 - RADIO 101"},{"id":58,"t":"targa","x":23.7,"z":1.6,"q":0,"r":0,"str":4,"ns":"Studio 1 - Radio 105","testo":"STUDIO 1 - RADIO 105"},{"id":70,"t":"arganoTorre","x":-3.45,"z":5,"q":436,"r":0,"giu":0.21,"str":2,"ns":"Serra"},{"id":71,"t":"arganoTorre","x":-0.45,"z":5,"q":436,"r":0,"giu":0.21,"str":2,"ns":"Serra"},{"id":72,"t":"arganoTorre","x":2.55,"z":5,"q":436,"r":0,"giu":0.21,"str":2,"ns":"Serra"},{"id":73,"t":"arganoTorre","x":5.55,"z":5,"q":436,"r":0,"giu":0.21,"str":2,"ns":"Serra"},{"id":74,"t":"tr29_4","x":-0.5,"z":-2.4,"q":325,"r":0,"str":2,"ns":"Serra"},{"id":75,"t":"tr29_3","x":3,"z":-2.4,"q":325,"r":0,"str":2,"ns":"Serra"},{"id":76,"t":"pianta","x":3.6,"z":-2,"q":0,"r":0,"str":2},{"id":80,"t":"softsteel2","x":-5.7,"z":5,"q":436,"r":1,"giu":0.615,"str":2,"ns":"Serra"},{"id":81,"t":"softsteel2","x":-4.2,"z":5,"q":436,"r":1,"giu":0.615,"str":2,"ns":"Serra"},{"id":82,"t":"softsteel2","x":-2.7,"z":5,"q":436,"r":1,"giu":0.615,"str":2,"ns":"Serra"},{"id":83,"t":"softsteel2","x":-1.2,"z":5,"q":436,"r":1,"giu":0.615,"str":2,"ns":"Serra"},{"id":84,"t":"softsteel2","x":0.3,"z":5,"q":436,"r":1,"giu":0.615,"str":2,"ns":"Serra"},{"id":85,"t":"softsteel2","x":1.8,"z":5,"q":436,"r":1,"giu":0.615,"str":2,"ns":"Serra"},{"id":86,"t":"softsteel2","x":3.3,"z":5,"q":436,"r":1,"giu":0.615,"str":2,"ns":"Serra"},{"id":87,"t":"softsteel2","x":4.8,"z":5,"q":436,"r":1,"giu":0.615,"str":2,"ns":"Serra"},{"id":88,"t":"softsteel2","x":6.3,"z":5,"q":436,"r":1,"giu":0.615,"str":2,"ns":"Serra"},{"id":89,"t":"softsteel2","x":7.8,"z":5,"q":436,"r":1,"giu":0.615,"str":2,"ns":"Serra"},{"id":90,"t":"cubo29","x":27.055,"z":0,"q":0,"r":0,"str":4,"ns":"Studio 1 - Radio 105"},{"id":91,"t":"tr29_15","x":27.055,"z":0,"q":29,"r":0,"str":4,"ns":"Studio 1 - Radio 105","v":1},{"id":92,"t":"cubo29","x":29.345,"z":0,"q":0,"r":0,"str":4,"ns":"Studio 1 - Radio 105"},{"id":93,"t":"tr29_15","x":29.345,"z":0,"q":29,"r":0,"str":4,"ns":"Studio 1 - Radio 105","v":1},{"id":94,"t":"tr29_2","x":28.2,"z":0,"q":0,"r":0,"str":4,"ns":"Studio 1 - Radio 105"},{"id":95,"t":"zavorra","x":27.48,"z":0,"q":29,"r":0,"str":4,"ns":"Studio 1 - Radio 105"},{"id":96,"t":"zavorra","x":27.96,"z":0,"q":29,"r":0,"str":4,"ns":"Studio 1 - Radio 105"},{"id":97,"t":"zavorra","x":28.44,"z":0,"q":29,"r":0,"str":4,"ns":"Studio 1 - Radio 105"},{"id":98,"t":"zavorra","x":28.92,"z":0,"q":29,"r":0,"str":4,"ns":"Studio 1 - Radio 105"}],"grafiche":{},"atmosfera":"tramonto","planimetria":null,"fondo":"asfalto"};</script>
 <script>
 // Vista per il cliente: si guarda, si gira e ci si cammina dentro, come se fosse
 // gia' montato. Non si modifica niente.
